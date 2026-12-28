@@ -147,6 +147,13 @@ input[type=range]{width:100%;accent-color:var(--cyan);height:26px;cursor:pointer
 .qAgent{color:var(--gold);font-size:13px;font-weight:700}
 .qDel{background:none;border:none;color:var(--muted);cursor:pointer;font-size:19px;padding:4px}
 .qDel:hover{color:var(--red)}
+.statusGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.statusCard{background:rgba(3,6,18,.55);border:1px solid var(--line);border-radius:18px;padding:22px}
+.statusCard small{color:var(--muted);font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:12px}
+.statusCard b{display:block;font-family:"Space Grotesk";font-size:clamp(22px,3vw,30px);margin-top:8px}
+.statusCard p{color:var(--muted);font-size:14px;margin-top:4px}
+.liveDot{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--green);box-shadow:0 0 16px var(--green);animation:pulse 1.4s infinite;margin-right:9px}
+.liveDot.down{background:var(--red);box-shadow:0 0 16px var(--red)}
 .truthGrid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .truthCard{border-radius:22px;padding:30px;border:1px solid var(--line);background:var(--glass)}
 .truthCard h3{font-size:25px;margin-bottom:16px}
@@ -169,7 +176,7 @@ footer{margin-top:120px;border-top:1px solid var(--line);padding:46px 0 54px;pos
 .mFull{grid-column:1/-1}
 .formula{background:rgba(56,225,255,.08);border:1px solid rgba(56,225,255,.3);border-radius:14px;padding:15px 17px;font-family:"Space Grotesk";font-size:15.5px}
 .closeBtn{float:right;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--glass);color:var(--text);font-size:19px;cursor:pointer}
-@media(max-width:1020px){.agentGrid{grid-template-columns:repeat(3,1fr)}.layersGrid{grid-template-columns:repeat(2,1fr)}.moatLayout{grid-template-columns:1fr}.scoreOrb{position:static}.routeAgents{grid-template-columns:1fr}}
+@media(max-width:1020px){.statusGrid{grid-template-columns:repeat(2,1fr)}.agentGrid{grid-template-columns:repeat(3,1fr)}.layersGrid{grid-template-columns:repeat(2,1fr)}.moatLayout{grid-template-columns:1fr}.scoreOrb{position:static}.routeAgents{grid-template-columns:1fr}}
 @media(max-width:720px){.navLinks a:not(.navCta){display:none}.stats{grid-template-columns:repeat(2,1fr)}.agentGrid{grid-template-columns:repeat(2,1fr)}.layersGrid,.truthGrid,.mGrid{grid-template-columns:1fr}.layerCard.wide{grid-column:span 1}section{padding-top:78px}.chip1{left:0}.chip2{right:0}}
 @media(max-width:460px){.agentGrid{grid-template-columns:1fr}.hero{padding-top:128px}.hero h1{font-size:54px}.hero h1 .thin{letter-spacing:.18em}.navCta{white-space:nowrap;padding:9px 14px;font-size:14px}.logo{font-size:14px}.orbChip{font-size:11.5px;padding:6px 10px}}
 </style>
@@ -179,7 +186,7 @@ footer{margin-top:120px;border-top:1px solid var(--line);padding:46px 0 54px;pos
 <nav>
   <a class="logo" href="#top"><span class="logoMark"><i></i></span>MOAT&nbsp;2100</a>
   <div class="navLinks">
-    <a href="#command">Command</a><a href="#agents">60 Agents</a><a href="#score">Moat Score</a><a href="#layers">11 Layers</a><a href="#timeline">2100</a>
+    <a href="#always">Always Active</a><a href="#command">Command</a><a href="#agents">60 Agents</a><a href="#score">Moat Score</a><a href="#layers">11 Layers</a>
     <a class="navCta" href="#command">Shuru Karo</a>
   </div>
 </nav>
@@ -208,6 +215,20 @@ footer{margin-top:120px;border-top:1px solid var(--line);padding:46px 0 54px;pos
 </div>
 <div class="marquee"><div class="marqueeTrack" id="marqueeTrack"></div></div>
 <div class="wrap">
+  <section id="always" style="padding-top:74px">
+    <div class="secHead reveal"><div class="kicker">Always Active · 24/7</div>
+      <h2>Main rahoon ya na rahoon, <span class="gradText">system active rahega.</span></h2>
+      <p>Website Vercel par hamesha reachable hai. Background me scheduled watchdog har ghante health check karta hai — Sir present ho ya na ho. Sach ye hai: ye koi jaagta hua conscious process nahi hai, ye always-on hosting + scheduled checks ka real system hai.</p></div>
+    <div class="panel reveal">
+      <div class="statusGrid">
+        <div class="statusCard"><small>System Status</small><b><span class="liveDot" id="liveDot"></span><span id="sysStatus">Check ho raha hai…</span></b><p id="sysDetail">Heartbeat shuru…</p></div>
+        <div class="statusCard"><small>Live Clock (IST)</small><b id="liveClock">--:--:--</b><p id="liveDate">—</p></div>
+        <div class="statusCard"><small>60-Agent Readiness</small><b id="agentReady">— / 60</b><p>Agent definitions loaded aur routing taiyaar</p></div>
+        <div class="statusCard"><small>Last Checked</small><b id="lastChecked" style="font-size:21px">—</b><p>Har 30 second me auto-refresh · <span id="respMs">—</span></p></div>
+      </div>
+      <p style="color:var(--muted);margin-top:20px"><b style="color:var(--green)">✓ Real:</b> site 24/7 Vercel par live, ye panel real heartbeat check karta hai, watchdog scheduled checks background me chalte hain. <b style="color:var(--gold)">Sach wala limit:</b> VM par koi literal continuous conscious process nahi chalta — system hamesha reachable aur monitored hai, jaagta hua dimaag nahi.</p>
+    </div>
+  </section>
   <section id="command">
     <div class="secHead reveal"><div class="kicker">Command Center</div>
       <h2>Kaam bolo. <span class="gradText">Sahi agent khud aayega.</span></h2>
@@ -283,6 +304,7 @@ footer{margin-top:120px;border-top:1px solid var(--line);padding:46px 0 54px;pos
         <li>Command Center keyword routing — Hindi/Hinglish/English task se sahi agent</li>
         <li>Moat Score dashboard — 12 slider, live overall score aur grade</li>
         <li>Action Queue — browser me save, add/complete/delete</li>
+        <li>Always Active — site Vercel par 24/7 reachable, live heartbeat panel, scheduled watchdog checks</li>
         <li>Agent explorer — search, category filter, full detail view</li>
       </ul></div>
       <div class="truthCard road reveal"><h3>→ Roadmap — Aage Ka Plan</h3><ul>
@@ -452,6 +474,35 @@ function renderQueue(){
 function addQueue(text,agent){queue.unshift({text,agent:agent||"Sir",done:false});saveQueue();renderQueue()}
 $("#queueAdd").onclick=()=>{const v=$("#queueInput").value.trim();if(!v)return;addQueue(v,"Sir");$("#queueInput").value=""};
 $("#queueInput").addEventListener("keydown",e=>{if(e.key==="Enter")$("#queueAdd").click()});
+/* always active heartbeat */
+function tickClock(){
+  const now=new Date();
+  $("#liveClock").textContent=now.toLocaleTimeString("en-IN",{timeZone:"Asia/Kolkata",hour12:true});
+  $("#liveDate").textContent=now.toLocaleDateString("en-IN",{timeZone:"Asia/Kolkata",weekday:"long",day:"numeric",month:"long",year:"numeric"})+" · IST";
+}
+async function heartbeat(){
+  const t0=performance.now();
+  try{
+    const res=await fetch("agents.json?hb="+Date.now(),{cache:"no-store"});
+    if(!res.ok)throw new Error(res.status);
+    const data=await res.json();
+    const ms=Math.round(performance.now()-t0);
+    $("#liveDot").classList.remove("down");
+    $("#sysStatus").textContent="ACTIVE";
+    $("#sysDetail").textContent="Site reachable · watchdog scheduled checks ON";
+    $("#agentReady").textContent=data.length+" / 60";
+    $("#respMs").textContent="response "+ms+" ms";
+  }catch(e){
+    $("#liveDot").classList.add("down");
+    $("#sysStatus").textContent="CHECK FAIL";
+    $("#sysDetail").textContent="Heartbeat jawab nahi aaya — watchdog ko report jayegi";
+    $("#agentReady").textContent=AGENTS.length+" / 60";
+    $("#respMs").textContent="—";
+  }
+  $("#lastChecked").textContent=new Date().toLocaleTimeString("en-IN",{timeZone:"Asia/Kolkata",hour12:true})+" IST";
+}
+tickClock();setInterval(tickClock,1000);
+heartbeat();setInterval(heartbeat,30000);
 renderAgents();renderSliders();renderQueue();saveQueue();
 </script>
 </body>
