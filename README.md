@@ -17,6 +17,7 @@ Brain · Memory · Eyes · Hands · Voice · Money · Moat Shield · Future Rada
 - Moat Score dashboard (12 sliders, live score + grade + weakest shield)
 - Agent explorer (search + category filter + detail view)
 - Action Queue (localStorage me save)
+- Always Active: site Vercel par 24/7 reachable, live heartbeat panel (status, IST clock, 60-agent readiness, last-checked), scheduled watchdog health checks background me — Sir present ho ya na ho. Sach: literal continuous conscious process VM par nahi chalta; always-on hosting + scheduled checks hi real system hai.
 
 ## Roadmap
 Live AI model per agent, roz competitor watch + copy alert, voice command, WhatsApp/Telegram orders, team accounts.
